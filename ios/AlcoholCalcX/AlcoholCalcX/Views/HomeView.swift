@@ -20,30 +20,44 @@ struct HomeView: View {
                 }
 
                 Section("開催中") {
-                    ForEach(activeParties) { party in
-                        Button {
-                            selectedActiveParty = party
-                        } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(party.name).font(.headline)
-                                Text(party.startedAt.formatted(date: .abbreviated, time: .shortened))
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                    if activeParties.isEmpty {
+                        ContentUnavailableView(
+                            "開催中の飲み会はありません",
+                            systemImage: "person.3.sequence"
+                        )
+                    } else {
+                        ForEach(activeParties) { party in
+                            Button {
+                                selectedActiveParty = party
+                            } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(party.name).font(.headline)
+                                    Text(party.startedAt.formatted(date: .abbreviated, time: .shortened))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
                 }
 
                 Section("履歴") {
-                    ForEach(finishedParties) { party in
-                        Button {
-                            selectedHistoryParty = party
-                        } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(party.name).font(.headline)
-                                Text(party.startedAt.formatted(date: .abbreviated, time: .shortened))
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                    if finishedParties.isEmpty {
+                        ContentUnavailableView(
+                            "履歴はまだありません",
+                            systemImage: "clock.arrow.circlepath"
+                        )
+                    } else {
+                        ForEach(finishedParties) { party in
+                            Button {
+                                selectedHistoryParty = party
+                            } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(party.name).font(.headline)
+                                    Text(party.startedAt.formatted(date: .abbreviated, time: .shortened))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }

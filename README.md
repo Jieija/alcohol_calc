@@ -4,9 +4,9 @@
 
 ## 現在の状態
 
-- Day 0 完了（ローカルGit初期化、設計ドキュメント配置）
-- M1 着手（ドメインモデル、計算ロジック、数量バリデーション、テスト）
-- iOSアプリUI実装は未着手（Xcode本体が必要）
+- Day 0 完了（GitHub連携、設計ドキュメント配置）
+- M1 完了（ドメインモデル、計算ロジック、数量バリデーション）
+- M2 完了（SwiftUI 4画面の骨格実装、基本遷移）
 
 ## MVP（確定）
 
@@ -20,17 +20,38 @@
 ## 主要仕様
 
 - 対応OS: iOS 17+
-- 永続化: SwiftData
+- 永続化: これからSwiftDataへ接続（現状はメモリ保持）
 - 純アルコール量: `ml * 度数(%) * 0.8 / 100 * 数量`
+- 数量入力: Stepper + 数字入力（0.5刻み）
 
-## ローカル確認
+## ディレクトリ構成
+
+- `ios/AlcoholCalcX`: iOSアプリ本体（Xcodeプロジェクト）
+- `Sources/alcohol_calc`: ロジック層のSwift Package
+- `Tests/alcohol_calcTests`: ロジック層テスト
+- `docs/`: 仕様書と実装計画
+
+## ビルド確認（iOS）
+
+Xcodeで `AlcoholCalcX.xcodeproj` を開き、iOS Simulator を実行先にして `⌘R`。
+
+CLI例:
+
+```bash
+xcodebuild -project ios/AlcoholCalcX/AlcoholCalcX.xcodeproj \
+  -scheme AlcoholCalcX \
+  -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO build
+```
+
+## テスト（ロジック層）
 
 ```bash
 swift test
 ```
 
-## 次の実装
+## 次の実装（M3）
 
-- SwiftUI画面実装（Home / PartyDetail / DrinkEntry / HistoryDetail）
-- sheet / alert 遷移
 - SwiftData接続
+- 終了済みPartyの編集制約をデータ層でも強化
+- 削除確認や入力エラーメッセージの整備
