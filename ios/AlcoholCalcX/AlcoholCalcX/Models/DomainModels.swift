@@ -5,7 +5,7 @@ enum PartyStatus: String, Codable {
     case finished
 }
 
-struct Party: Identifiable, Codable, Equatable {
+struct Party: Identifiable, Codable, Equatable, Hashable {
     let id: UUID
     var name: String
     var startedAt: Date
