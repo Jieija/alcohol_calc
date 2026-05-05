@@ -32,10 +32,15 @@ struct EditDrinkRecordSheet: View {
                 }
 
                 Section {
-                    Button("記録を削除", role: .destructive) {
+                    Button(role: .destructive) {
                         store.deleteRecord(record)
                         dismiss()
+                    } label: {
+                        Label("記録を削除", systemImage: "trash.fill")
+                            .fontWeight(.semibold)
                     }
+                    .buttonStyle(.borderedProminent)
+                    .tint(AppColor.destructive)
                 }
             }
             .navigationTitle("記録編集")

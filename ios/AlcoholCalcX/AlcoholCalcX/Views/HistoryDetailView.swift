@@ -18,24 +18,32 @@ struct HistoryDetailView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    ForEach(store.summaries(for: party)) { summary in
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Text(summary.player.name)
-                                Spacer()
-                                Text("\(summary.totalAlcoholGrams, specifier: "%.1f")g")
-                                    .foregroundStyle(AppColor.accent)
-                            }
-                            Text("記録 \(summary.recordCount)件")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    let summaries = store.summaries(for: party)
+                    if summaries.isEmpty {
+                        ContentUnavailableView(
+                            "履歴データがありません",
+                            systemImage: "tray"
+                        )
+                    } else {
+                        ForEach(summaries) { summary in
+                            VStack(alignment: .leading, spacing: 8) {
+                                HStack {
+                                    Text(summary.player.name)
+                                    Spacer()
+                                    Text("\(summary.totalAlcoholGrams, specifier: "%.1f")g")
+                                        .foregroundStyle(AppColor.accent)
+                                }
+                                Text("記録 \(summary.recordCount)件")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
 
-                            ForEach(store.records(for: party, player: summary.player)) { record in
-                                Button {
-                                    selectedRecord = record
-                                } label: {
-                                    Text("・\(record.templateSnapshotName) x\(record.quantity, specifier: "%.1f")")
-                                        .font(.caption)
+                                ForEach(store.records(for: party, player: summary.player)) { record in
+                                    Button {
+                                        selectedRecord = record
+                                    } label: {
+                                        Text("・\(record.templateSnapshotName) x\(record.quantity, specifier: "%.1f")")
+                                            .font(.caption)
+                                    }
                                 }
                             }
                         }
